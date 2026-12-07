@@ -32,6 +32,6 @@ description meta tag. `scripts/selectable-markdown.py` adds matching Open Graph
 and Twitter metadata to the built HTML head, with escaped attribute values,
 without JavaScript.
 
-Social previews use the pill emoji rasterized in `assets/social-icon.png`.
-The builder publishes it at `/social-icon.png`; Open Graph and Twitter image
-metadata use its absolute public URL.
+The website logo, favicon, and social previews share the transparent wizard image
+in `assets/logo.png`. The builder publishes it at `/logo.png`;
+Open Graph and Twitter image metadata use its absolute public URL.

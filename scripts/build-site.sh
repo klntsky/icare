@@ -4,7 +4,7 @@ set -euo pipefail
 output=$(realpath -m "${1:?Usage: bash scripts/build-site.sh OUTPUT_DIRECTORY}")
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mkdir "$output"
-cp assets/social-icon.png "$output/social-icon.png"
+cp assets/logo.png "$output/logo.png"
 
 skill_names=()
 for source in skills/*/SKILL.md; do
