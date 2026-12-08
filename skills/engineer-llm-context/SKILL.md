@@ -29,13 +29,15 @@ BETTER:
 ### How to detect
 
 Watch for the use of comma-separated sequences of words/phrases. Whether the elaboration is justified depends on the intent behind the code - comma separated lists are not a problem in all cases.
+
 Signs of unnecessary elaboration:
-- the items in the list don't have special meaning or handling in the domain code
+
+- the items in the list don't have special meaning or handling in the domain
 - the items in the list are not referenced anywhere in the prompt
 - the items in the list have close meaning
 - removing some items in the list would not make a difference
 
-The most important criterion is whether the elaboration is justified by intent. If intent is unclear, ask the user.
+The most important criterion is whether the elaboration is justified by intent. If intent is unclear, use the **understand-intent** skill.
 
 ### How to fix
 
@@ -48,7 +50,7 @@ Replace repeating phrases with a more general or concrete referent after using *
 LLM inference has a very limited view of the world: only the prompt contents, tool definitions, and tool outputs are visible to the model.
 LLMs consistently fail with presenting just the right amount of context via these mediums because they have limited ability to hypothesize about inference processes that have different context than their own.
 
-### How to detect
+### How to detect & fix
 
 1. Specific things to watch for - when passed to the LLM context, these are almost always candidates for removal:
 
@@ -56,27 +58,30 @@ LLMs consistently fail with presenting just the right amount of context via thes
 - version numbers
 - domain-specific terms that the LLM can't make sense of in the context of its inference workflow
 
-2. Identify other candidates for removal. First, split the context into its elements, such as:
+2. Identify potential candidates for removal. Explicitly enumerate *all* the concrete context elements of the LLM workflow implementation, such as:
 
 - a prompt sentence/statement
 - a tool definition
-- expected tool output schema datum,
+- expected tool output schema data
 
-Second, run this algorithm for detection: 
+Example of such enumeration:
 
-Go backwards from expected LLM workflow outputs to the inputs:
+```
+- "Make me a coffee" prompt sentence
+- "Do not make mistakes" prompt sentence
+- "start_coffee_machine" tool
+- "pour_water" tool
+  - "water_amount" tool parameter
+  - "water_poured" tool response datum
+...
+```
+
+3. Explicitly go backwards from expected LLM workflow outputs to the inputs:
+
 - What are the logical requirements that need to be in the context of a LLM at the final step in order to produce a result?
 - what are their requirements?
-- Repeat this ^ question repeatedly until you get a clear picture of what is really needed for a workflow to run.
-- What ended up not being used? These are good candidates for removal
-
-### How to fix
-
-Collect candidates for removal as described above.
-
-Try to construct a justification for why it should be present (what removing it would break), using **understand-intent** skill.
-
-No justification? Remove.
+- Repeat the question above repeatedly until you get a clear picture of what is really needed for a workflow to run, down to the concrete context elements from the list we constructed in 2.
+- What elements ended up not being used? Remove them
 
 ## CE3. Agentic workflows include too much optional context
 
@@ -106,7 +111,7 @@ Information scattered across a long context, connected through opaque IDs, is an
 
 - Can opaque IDs be eliminated without duplicating data in the context?
   - Yes -> eliminate
-  - No -> use **understand-intent** to decide
+  - No -> use **understand-intent** to decide (choice options are possible alternatives, including "change nothing")
 
 ## CE5. Unnecessary token spending on opaque identifiers
 
@@ -132,12 +137,4 @@ LLMs can perform dispatch, but they are slow.
 ### How to fix
 
 A fanout dispatcher in front of many branches with leaner context and more straightforward logic is almost always a better solution.
-Consider using a decision model for the dispatcher. Use **understand-intent** skill before deciding.
-
-
-# Glossary
-
-There are two types of LLM workflows (roughly):
-
-- agentic: the LLM is expected to orient situationally in order to achieve a free form goal
-- operaitonal: the goal is constrained enough for it to be possible to achieve it following an algorithm
+Consider using a decision model for the dispatcher. Use **understand-intent** skill before deciding (choice options: use a decision model, or keep using a LLM)
