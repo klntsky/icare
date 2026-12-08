@@ -61,9 +61,15 @@
   }
 
   .skill-intro {
+    display: flow-root;
+    min-height: 48px;
     color: #666;
     line-height: 1.5;
     margin-bottom: 1.5rem;
+  }
+
+  .skill-intro > p {
+    margin: 0;
   }
 
   .skill-intro + :is(h1, h2, h3, h4, h5, h6) {
@@ -71,15 +77,18 @@
   }
 
   .site-logo {
-    position: absolute;
-    top: 16px;
-    left: calc(var(--construction-tape-width) + 16px);
-    display: inline-flex;
+    display: flex;
+    margin-bottom: 1.5rem;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
     text-decoration: none;
+  }
+
+  body:has(.skill-intro) .site-logo {
+    float: left;
+    margin: 0 1rem 0.5rem 0;
   }
 
   .site-logo img {
@@ -104,8 +113,6 @@
     }
 
     .site-logo {
-      top: 10px;
-      left: calc(var(--construction-tape-width) + 10px);
       width: 44px;
       height: 44px;
     }
